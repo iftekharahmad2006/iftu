@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Planner | Ace Your Exams</title>
+    <meta name="description" content="Generate a personalized study schedule using AI.">
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>StudySync AI</span>
+        </div>
+        <button id="settings-btn" class="icon-btn" aria-label="Settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="badge">✨ Powered by Groq AI</div>
+            <h1>Plan Your Success</h1>
+            <p>Generate a personalized, optimized study schedule tailored to your exact needs and timeline.</p>
+        </section>
+
+        <section class="glass-panel form-section">
+            <form id="planner-form">
+                <div class="form-group">
+                    <label for="subject">What are you studying?</label>
+                    <input type="text" id="subject" name="subject" placeholder="e.g. Advanced Calculus, World History" required autocomplete="off">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="exam-date">Exam Date</label>
+                        <input type="date" id="exam-date" name="exam-date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="study-hours">Daily Hours</label>
+                        <input type="number" id="study-hours" name="study-hours" min="1" max="16" placeholder="e.g. 3" required>
+                    </div>
+                </div>
+
+                <div class="form-group current-level">
+                    <label>Current Knowledge Level</label>
+                    <div class="radio-group">
+                        <label class="radio-btn">
+                            <input type="radio" name="level" value="Beginner" checked>
+                            <span>Beginner</span>
+                        </label>
+                        <label class="radio-btn">
+                            <input type="radio" name="level" value="Intermediate">
+                            <span>Intermediate</span>
+                        </label>
+                        <label class="radio-btn">
+                            <input type="radio" name="level" value="Advanced">
+                            <span>Advanced</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="generate-btn">
+                    <span>Generate Schedule</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- Loading State -->
+        <section id="loading-state" class="hidden">
+            <div class="loader-container">
+                <div class="spinner"></div>
+                <p>Analyzing timeline and crafting your perfect schedule...</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="hidden">
+            <div class="glass-panel results-panel">
+                <div class="results-header">
+                    <h2>Your Study Plan</h2>
+                    <button class="icon-btn" id="copy-btn" aria-label="Copy to clipboard">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="schedule-content" class="markdown-body">
+                    <!-- Dynamic content will be injected here -->
+                </div>
+                <button class="btn-secondary mt-4" id="reset-btn">Plan Another Subject</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="glass-panel modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button id="close-modal" class="icon-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="api-key">Groq API Key</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="api-key" placeholder="gsk_...">
+                        <button type="button" id="toggle-key" class="icon-btn inside-input" aria-label="Toggle visibility">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="helper-text">Your key is stored locally in your browser. We don't send it anywhere except the Groq API.</p>
+                </div>
+                
+                <div class="warning-box">
+                    <strong>Note:</strong> Using API keys directly in the browser exposes them to users. Use for personal use only.
+                </div>
+                
+                <div class="toggle-group mt-4">
+                    <label class="switch">
+                        <input type="checkbox" id="use-mock-data" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <span>Use Mock Data (Testing Mode)</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-settings" class="btn-primary full-width">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- External library for marked (Markdown parser) - since we have no framework, using CDN is best for rendering Claude's MD output -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
